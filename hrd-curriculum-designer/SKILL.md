@@ -20,6 +20,7 @@ evidence_sources:
 tags: [hrd, corporate-learning, curriculum, transfer, 70-20-10, ncs, k-digital, proposal-ready]
 chains_well_with: [skill-builder]
 allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch
+model: opus
 ---
 
 # HRD 커리큘럼 설계기 (현장 전이 + 제안 대응)

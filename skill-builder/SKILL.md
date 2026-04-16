@@ -11,6 +11,7 @@ evidence_sources:
 tags: [meta-skill, skill-generator, interview, non-expert-scaffolding, hybrid]
 chains_well_with: [documentation-lookup, deep-research, exa-search, market-research]
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, WebSearch, Task
+model: opus
 ---
 
 # Skill Builder — 하이브리드 메타 스킬 생성기
@@ -38,6 +39,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash, AskUserQuestion, WebSearch, 
 2. **❌ 사용자 확인 없이 `Write`로 SKILL.md 생성하지 말 것.** Phase 7의 미리보기 확인이 선행되어야 함.
 3. **❌ 답변을 AI가 임의로 추정하지 말 것.** 선택 입력, 원칙 우선순위, 예시 수준은 반드시 `AskUserQuestion`으로 물을 것.
 4. **❌ 질문 1번으로 모든 걸 몰아넣지 말 것.** `AskUserQuestion`은 1회 최대 4개 질문 — Phase별로 나눠서 여러 번 호출.
+5. **❌ Task 서브에이전트를 sonnet/haiku로 spawn하지 말 것.** 모든 `Task()` 호출은 **`model: "opus"`** 강제. 리서치·검증·테스트 서브에이전트 전부 Opus 사용. Sonnet은 설계 맥락·숨은 리스크·플랜 B를 놓친다 (실측 확인됨).
+6. **❌ 생성되는 SKILL.md의 frontmatter에서 `model: opus`를 누락하지 말 것.** 모든 산출 스킬은 Opus 기본값 명시.
 
 ### 체크포인트 (매 Phase 종료 시)
 
@@ -291,6 +294,7 @@ evidence_sources:
 tags: [{도메인 태그 3~5개}]
 chains_well_with: [{연결 가능한 스킬명}]
 allowed-tools: {필요한 도구 목록}
+model: opus   # 모든 생성 스킬은 Opus 강제 (분석·설계 깊이 확보)
 ---
 
 # {스킬 제목}
